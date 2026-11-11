@@ -1,0 +1,46 @@
+[
+	{
+		"name": "init: 빈 폴더",
+		"setup": [],
+		"run": "git init",
+		"expect": {
+			"exitCode": 0,
+			"stdout": "Initialized empty Git repository in /home/player/마을/.git/\n",
+			"index": {},
+			"log": [],
+			"events": ["RepoInitialized"]
+		}
+	},
+	{
+		"name": "init: 파일이 있는 폴더는 파일을 그대로 둔다",
+		"setup": ["@write 광장/분수.txt 종류=분수 색=파랑"],
+		"run": "git init",
+		"expect": {
+			"exitCode": 0,
+			"worktree": {"광장/분수.txt": "종류: 분수\n\n색: 파랑\n"},
+			"index": {},
+			"events": ["RepoInitialized"]
+		}
+	},
+	{
+		"name": "init: 다시 실행하면 재초기화 안내만 나온다",
+		"setup": ["git init"],
+		"run": "git init",
+		"expect": {
+			"exitCode": 0,
+			"stdout": "Reinitialized existing Git repository in /home/player/마을/.git/\n",
+			"events": []
+		}
+	},
+	{
+		"name": "init 전에는 저장소가 아니다",
+		"setup": [],
+		"run": "git status",
+		"expect": {
+			"exitCode": 128,
+			"errorCode": "E_NOT_A_REPO",
+			"stderr": "fatal: not a git repository (or any of the parent directories): .git\n",
+			"events": ["CommandError"]
+		}
+	}
+]
