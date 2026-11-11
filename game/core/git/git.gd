@@ -13,6 +13,7 @@ const Result := preload("res://core/git/result.gd")
 const COMMANDS := {
 	"add": preload("res://core/git/commands/cmd_add.gd"),
 	"init": preload("res://core/git/commands/cmd_init.gd"),
+	"status": preload("res://core/git/commands/cmd_status.gd"),
 }
 
 ## 명세 0장의 MVP 명령. 아직 구현되지 않은 것은 "봉인된 마법"으로 안내한다.
