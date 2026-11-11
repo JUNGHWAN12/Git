@@ -9,6 +9,7 @@ const TEST_FILES := [
 	"res://tests/test_net_loopback.gd",
 	"res://tests/test_village_spike.gd",
 	"res://tests/test_git_model.gd",
+	"res://tests/test_git_run.gd",
 	"res://tests/test_scripts_compile.gd",
 ]
 
