@@ -67,3 +67,29 @@ static func head_tree(repo: Dictionary) -> Dictionary:
 
 static func blob_content(repo: Dictionary, hash: String) -> String:
 	return repo["objects"][hash]["content"]
+
+
+## resolve_pathspec이 저장소 밖 경로에 돌려주는 값.
+const OUTSIDE := "<outside>"
+
+
+## 입력한 경로(./, .., 끝의 / 포함)를 저장소 기준 상대 경로로 바꾼다.
+## 저장소 루트는 "", 저장소 밖이면 OUTSIDE.
+static func resolve_pathspec(world: Dictionary, repo: Dictionary, spec: String) -> String:
+	var joined: String = spec if spec.begins_with("/") else str(world["cwd"]) + "/" + spec
+	var parts := PackedStringArray()
+	for part in joined.split("/", false):
+		if part == ".":
+			continue
+		if part == "..":
+			if not parts.is_empty():
+				parts.remove_at(parts.size() - 1)
+			continue
+		parts.append(part)
+	var abs_path := "/" + "/".join(parts)
+	var root: String = repo["path"]
+	if abs_path == root:
+		return ""
+	if abs_path.begins_with(root + "/"):
+		return abs_path.substr(root.length() + 1)
+	return OUTSIDE
