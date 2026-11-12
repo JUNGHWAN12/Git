@@ -14,6 +14,7 @@ const COMMANDS := {
 	"add": preload("res://core/git/commands/cmd_add.gd"),
 	"commit": preload("res://core/git/commands/cmd_commit.gd"),
 	"init": preload("res://core/git/commands/cmd_init.gd"),
+	"log": preload("res://core/git/commands/cmd_log.gd"),
 	"status": preload("res://core/git/commands/cmd_status.gd"),
 }
 

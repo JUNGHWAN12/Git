@@ -1,0 +1,86 @@
+[
+	{
+		"name": "log: 기본 형식",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/분수.txt 색=빨강", "git add .", "git commit -m \"분수 빨강\""
+		],
+		"run": "git log",
+		"expect": {
+			"exitCode": 0,
+			"stdout": "commit <H> (HEAD -> main)\nAuthor: 플레이어 <player@versionland.example>\nDate:   Mon Mar 2 09:02:00 2026 +0900\n\n    분수 빨강\n\ncommit <H>\nAuthor: 플레이어 <player@versionland.example>\nDate:   Mon Mar 2 09:01:00 2026 +0900\n\n    분수 추가\n",
+			"events": []
+		}
+	},
+	{
+		"name": "log --oneline",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/분수.txt 색=빨강", "git add .", "git commit -m \"분수 빨강\""
+		],
+		"run": "git log --oneline",
+		"expect": {"exitCode": 0, "stdout": "<h> (HEAD -> main) 분수 빨강\n<h> 분수 추가\n"}
+	},
+	{
+		"name": "log -n 1 --oneline",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/분수.txt 색=빨강", "git add .", "git commit -m \"분수 빨강\""
+		],
+		"run": "git log -n 1 --oneline",
+		"expect": {"exitCode": 0, "stdout": "<h> (HEAD -> main) 분수 빨강\n"}
+	},
+	{
+		"name": "log -1 --oneline",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/분수.txt 색=빨강", "git add .", "git commit -m \"분수 빨강\""
+		],
+		"run": "git log -1 --oneline",
+		"expect": {"exitCode": 0, "stdout": "<h> (HEAD -> main) 분수 빨강\n"}
+	},
+	{
+		"name": "log -n1 기본 형식",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/분수.txt 색=빨강", "git add .", "git commit -m \"분수 빨강\""
+		],
+		"run": "git log -n1",
+		"expect": {
+			"exitCode": 0,
+			"stdout": "commit <H> (HEAD -> main)\nAuthor: 플레이어 <player@versionland.example>\nDate:   Mon Mar 2 09:02:00 2026 +0900\n\n    분수 빨강\n"
+		}
+	},
+	{
+		"name": "log: 커밋이 없는 저장소",
+		"setup": ["git init"],
+		"run": "git log",
+		"expect": {
+			"exitCode": 128,
+			"errorCode": "E_NO_COMMITS",
+			"stderr": "fatal: your current branch 'main' does not have any commits yet\n",
+			"events": ["CommandError"]
+		}
+	},
+	{
+		"name": "log --graph 는 아직 봉인",
+		"setup": ["git init", "@raw a.txt 1", "git add .", "git commit -m a"],
+		"run": "git log --graph",
+		"expect": {"exitCode": 1, "errorCode": "E_UNSUPPORTED_OPTION", "stderr": "이 섬에서는 아직 봉인된 마법이야: git log --graph\n"}
+	},
+	{
+		"name": "log: 모르는 옵션",
+		"setup": ["git init", "@raw a.txt 1", "git add .", "git commit -m a"],
+		"run": "git log --bogus",
+		"expect": {"exitCode": 128, "errorCode": "E_UNSUPPORTED_OPTION", "stderr": "fatal: unrecognized argument: --bogus\n"}
+	},
+	{
+		"name": "log -n 이 커밋 수보다 커도 전체만 나온다",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/분수.txt 색=빨강", "git add .", "git commit -m \"분수 빨강\""
+		],
+		"run": "git log -n 5 --oneline",
+		"expect": {"exitCode": 0, "stdout": "<h> (HEAD -> main) 분수 빨강\n<h> 분수 추가\n"}
+	}
+]

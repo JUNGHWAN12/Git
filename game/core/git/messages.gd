@@ -47,3 +47,9 @@ const COMMIT_DELETE_MODE := " delete mode 100644 %s\n"
 const COMMIT_EMPTY_MESSAGE := "Aborting commit due to empty commit message.\n"
 const OPTION_NEEDS_VALUE := "error: switch `%s' requires a value\n"
 const KO_NEED_MESSAGE := "실제 Git은 여기서 에디터를 열어. 이 섬에선 -m \"메시지\"로 적어줘.\n"
+
+# log
+const LOG_NO_COMMITS := "fatal: your current branch '%s' does not have any commits yet\n"
+const LOG_UNRECOGNIZED := "fatal: unrecognized argument: %s\n"
+const LOG_N_NEEDS_VALUE := "error: -n requires an argument\n"
+const NOT_AN_INTEGER := "fatal: '%s': not an integer\n"
