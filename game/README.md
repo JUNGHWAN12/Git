@@ -47,7 +47,8 @@ godot --headless --path game --script res://tests/run_tests.gd
 ## 폴더
 | 폴더 | 내용 |
 |---|---|
-| `core/` | 엔진 기능을 쓰지 않는 순수 로직 (Git 시뮬레이터, 건물 파일, 한/영 감지) |
+| `core/` | 엔진 기능을 쓰지 않는 순수 로직 (건물 파일, 한/영 감지) |
+| `core/git/` | Git 시뮬레이터. 진입점은 `git.gd`의 `run(world, input)`. 지금은 `init`·`add`·`commit`·`status`·`log`만 동작 |
 | `core/net/` | 교실 협업 통신 (서버·접속·규약) |
 | `scenes/spike/` | P0 기술 스파이크 (검증 후 삭제) |
-| `tests/` | 헤드리스 테스트 |
+| `tests/` | 헤드리스 테스트. `tests/vectors/*.json`은 Git 테스트 벡터([형식](tests/vectors/README.md)) |

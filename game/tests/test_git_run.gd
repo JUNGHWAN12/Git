@@ -2,6 +2,7 @@ extends "res://tests/test_case.gd"
 
 const Parser := preload("res://core/git/parser.gd")
 const Git := preload("res://core/git/git.gd")
+const Repo := preload("res://core/git/repo.gd")
 const World := preload("res://core/git/world.gd")
 
 
@@ -56,3 +57,19 @@ func test_empty_git_only_and_unclosed_quote() -> void:
 	assert_eq(open["exit_code"], 2)
 	assert_eq(open["error_code"], "E_PARSE")
 	assert_eq(open["stderr"], "따옴표가 닫히지 않았어. 메시지 끝에 \" 를 붙여줘.\n")
+
+
+## 게이트 G1 "명령 1개 10ms 이내"의 1주차분: 커밋 50개가 쌓이는 동안의 평균.
+func test_commands_average_under_10ms() -> void:
+	var w := World.create()
+	Git.run(w, "git init")
+	var start := Time.get_ticks_usec()
+	var commands := 0
+	for i in 50:
+		Repo.write_file(w, Repo.find(w), "광장/건물%d.txt" % i, "종류: 집\n\n층수: %d\n" % (i % 5 + 1))
+		for cmd: String in ["git add .", "git status", "git commit -m \"건물 %d\"" % i, "git log --oneline"]:
+			assert_eq(Git.run(w, cmd)["exit_code"], 0, cmd)
+			commands += 1
+	var avg_ms := float(Time.get_ticks_usec() - start) / 1000.0 / commands
+	print("PERF: 명령 평균 %.2fms (%d개)" % [avg_ms, commands])
+	assert_true(avg_ms < 10.0, "평균 %.2fms" % avg_ms)

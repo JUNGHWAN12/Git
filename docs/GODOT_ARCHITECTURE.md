@@ -76,17 +76,19 @@ game/
 │  ├─ progress_code.gd        진도 코드 (12자)
 │  ├─ net/                    ✅ 접속·명단·알림 스파이크. push/fetch 협업은 미구현
 │  └─ git/
-│     ├─ world.gd             World: cwd, repos, hub, clock, 이벤트 기록
-│     ├─ repo.gd              Repo: objects, heads, remoteRefs, head, index, worktree…
-│     ├─ objects.gd           blob·commit 생성, 해시(SHA-1)
-│     ├─ diff.gd              Myers diff, 통합 diff 출력
+│     ├─ git.gd               ✅ 유일한 진입점 run(world, input) · result.gd ✅ 결과 사전
+│     ├─ world.gd             ✅ World: cwd, fs, repos, hub, clock, config, 이벤트 기록
+│     ├─ invariants.gd        ✅ 불변식 검사 · ignore.gd ✅ .gitignore · status.gd ✅ 상태 계산
+│     ├─ repo.gd              ✅ Repo: objects, heads, remoteRefs, head, index (worktree는 World.fs의 보기)
+│     ├─ objects.gd           ✅ blob·commit 생성, 해시(SHA-1)
+│     ├─ diff.gd              줄 통계 ✅ · Myers diff, 통합 diff 출력(2주차)
 │     ├─ merge.gd             merge base, 파일 단위 판정, diff3, 충돌 표시자
 │     ├─ hub.gd               허브 섬(bare 저장소 모음)
 │     ├─ npc.gd               NPC 동료 스크립트 실행기
-│     ├─ parser.gd            입력 해석 (따옴표, 별칭, 오타 교정)
-│     ├─ messages.gd          실제 Git 출력 문구 모음
+│     ├─ parser.gd            입력 해석: 따옴표 ✅ · 별칭, 오타 교정(3주차)
+│     ├─ messages.gd          ✅ 실제 Git 출력 문구 모음
 │     └─ commands/            명령 1개 = 파일 1개
-│        ├─ cmd_init.gd  cmd_status.gd  cmd_add.gd  cmd_commit.gd  cmd_log.gd …
+│        ├─ ✅ cmd_init.gd  cmd_status.gd  cmd_add.gd  cmd_commit.gd  cmd_log.gd · 나머지 명령은 2~3주차
 ├─ stage/
 │  ├─ stage_loader.gd         JSON → 초기 World
 │  ├─ goal_dsl.gd             판정 DSL 평가기
@@ -105,8 +107,9 @@ game/
 │  └─ session.gd              현재 World·스테이지, 이벤트 신호, 저장
 └─ tests/
    ├─ run_tests.gd            ✅ 실행기 · test_case.gd ✅
-   ├─ test_*.gd               ✅ 5개 스위트: 한/영, 건물 파일, 통신, 마을 시안, 컴파일
-   └─ vectors/*.json          시뮬레이터 공용 테스트 벡터
+   ├─ test_*.gd               ✅ 11개 스위트: 한/영, 건물 파일, 통신, 마을 시안, Git 모델·실행·ignore·diff, 벡터 실행기·벡터, 컴파일
+   ├─ vector_runner.gd        ✅ 테스트 벡터 실행기 (형식은 vectors/README.md)
+   └─ vectors/*.json          ✅ 시뮬레이터 공용 테스트 벡터 (1주차분 65개)
 tools/
 └─ difftest/                  실제 git 대조 (Python): 같은 벡터를 실제 git과 Godot 헤드리스로 실행 후 비교
 ```
@@ -186,10 +189,10 @@ tools/
 
 | 종류 | 방법 | 상태 |
 |---|---|---|
-| 단위 테스트 | `godot --headless --path game --script res://tests/run_tests.gd` | ✅ 실행기·5개 스위트, 2026-11-03 로컬 19개 통과. [검증 기록](P0_VALIDATION.md) |
+| 단위 테스트 | `godot --headless --path game --script res://tests/run_tests.gd` | ✅ 실행기·11개 스위트, 2026-11-12 로컬 40개 통과(4.7.1). [검증 기록](P0_VALIDATION.md) |
 | CI | `.github/workflows/godot-tests.yml` — Godot 4.7.1 리눅스판을 받아 헤드리스 실행, `RESULT: ... failed=0` 확인 | ✅ 작성 |
-| 테스트 벡터 | `tests/vectors/*.json` (시뮬레이터 명세 7.1 형식) | P1 |
-| 실제 Git 대조 | `tools/difftest/` (Python): 같은 벡터를 ① 실제 git ② Godot 헤드리스로 실행해 결과 비교 | P1 |
+| 테스트 벡터 | `tests/vectors/*.json` (시뮬레이터 명세 7.1 형식의 부분집합, `tests/vectors/README.md`) | 1주차분 65개 작성(init·add·status·commit·log). 게이트 G1의 260개는 미달성 |
+| 실제 Git 대조 | `tools/difftest/` (Python): 같은 벡터를 ① 실제 git ② Godot 헤드리스로 실행해 결과 비교 | 미착수(별도 계획). 1주차 벡터의 기대 출력은 실제 Git 2.56에서 손으로 실행해 확인 |
 | 스테이지 자동 검증 | 스테이지 명세 0.5, 1-4 index/worktree 분리, 조회·힌트 비감점, 독립 fixture 경로 | P3 |
 | 협업 체험 검증 | 5-6 두 학생 각각 거절·복구, 5-B 각각 충돌 해결, 선행 명령·재접속·NPC 인계·중복 처리 | P1.5~P4 |
 
