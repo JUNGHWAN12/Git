@@ -78,7 +78,7 @@ gantt
 ### P1. Git 코어 + 테스트 (3주, P2와 병행)
 | 주 | 작업 |
 |---|---|
-| 1 | 데이터 모델, init/add/commit/status/log, 테스트 벡터 형식 ✅ (2026-11-12, 벡터 65개) · **실제 Git 대조 테스트 도구**는 미착수(별도 계획) |
+| 1 | 데이터 모델, init/add/commit/status/log, 테스트 벡터 형식 ✅ (2026-11-12, 벡터 67개) · **실제 Git 대조 테스트 도구**는 미착수(별도 계획) |
 | 2 | branch/switch(이월 규칙)/checkout 별칭/restore/diff/show, merge(ff·3-way·diff3·충돌·abort) |
 | 3 | revert, 허브·clone/remote/fetch/push/pull, NPC 스크립트, 입력 파서·오타 교정 |
 - 필수 스냅샷 벡터: 수정→add→재수정→commit 시 index 내용이 커밋되고 worktree의 재수정은 남음. 다시 add하면 최신 내용이 커밋됨. 실제 Git과 두 경로를 대조한다.

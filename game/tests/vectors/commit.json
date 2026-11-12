@@ -217,6 +217,18 @@
 		}
 	},
 	{
+		"name": "commit -m\"메시지\" 처럼 붙여 써도 된다",
+		"setup": ["git init", "@raw a.txt 1\\n", "git add ."],
+		"run": "git commit -m\"분수 추가\"",
+		"expect": {"exitCode": 0, "log": ["분수 추가"]}
+	},
+	{
+		"name": "commit -am\"메시지\" 처럼 붙여 써도 된다",
+		"setup": ["git init", "@raw a.txt 1\\n", "git add .", "git commit -m a", "@raw a.txt 2\\n"],
+		"run": "git commit -am\"둘\"",
+		"expect": {"exitCode": 0, "log": ["둘", "a"], "statusShort": ""}
+	},
+	{
 		"name": "commit: 모르는 옵션",
 		"setup": ["git init"],
 		"run": "git commit --bogus",

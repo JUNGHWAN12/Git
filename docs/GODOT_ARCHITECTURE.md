@@ -109,7 +109,7 @@ game/
    ├─ run_tests.gd            ✅ 실행기 · test_case.gd ✅
    ├─ test_*.gd               ✅ 11개 스위트: 한/영, 건물 파일, 통신, 마을 시안, Git 모델·실행·ignore·diff, 벡터 실행기·벡터, 컴파일
    ├─ vector_runner.gd        ✅ 테스트 벡터 실행기 (형식은 vectors/README.md)
-   └─ vectors/*.json          ✅ 시뮬레이터 공용 테스트 벡터 (1주차분 65개)
+   └─ vectors/*.json          ✅ 시뮬레이터 공용 테스트 벡터 (1주차분 67개)
 tools/
 └─ difftest/                  실제 git 대조 (Python): 같은 벡터를 실제 git과 Godot 헤드리스로 실행 후 비교
 ```
@@ -191,7 +191,7 @@ tools/
 |---|---|---|
 | 단위 테스트 | `godot --headless --path game --script res://tests/run_tests.gd` | ✅ 실행기·11개 스위트, 2026-11-12 로컬 40개 통과(4.7.1). [검증 기록](P0_VALIDATION.md) |
 | CI | `.github/workflows/godot-tests.yml` — Godot 4.7.1 리눅스판을 받아 헤드리스 실행, `RESULT: ... failed=0` 확인 | ✅ 작성 |
-| 테스트 벡터 | `tests/vectors/*.json` (시뮬레이터 명세 7.1 형식의 부분집합, `tests/vectors/README.md`) | 1주차분 65개 작성(init·add·status·commit·log). 게이트 G1의 260개는 미달성 |
+| 테스트 벡터 | `tests/vectors/*.json` (시뮬레이터 명세 7.1 형식의 부분집합, `tests/vectors/README.md`) | 1주차분 67개 작성(init·add·status·commit·log). 게이트 G1의 260개는 미달성 |
 | 실제 Git 대조 | `tools/difftest/` (Python): 같은 벡터를 ① 실제 git ② Godot 헤드리스로 실행해 결과 비교 | 미착수(별도 계획). 1주차 벡터의 기대 출력은 실제 Git 2.56에서 손으로 실행해 확인 |
 | 스테이지 자동 검증 | 스테이지 명세 0.5, 1-4 index/worktree 분리, 조회·힌트 비감점, 독립 fixture 경로 | P3 |
 | 협업 체험 검증 | 5-6 두 학생 각각 거절·복구, 5-B 각각 충돌 해결, 선행 명령·재접속·NPC 인계·중복 처리 | P1.5~P4 |

@@ -26,6 +26,11 @@ static func run(world: Dictionary, args: PackedStringArray) -> Dictionary:
 			has_message = true
 			paragraphs.append(args[i + 1])
 			i += 1
+		elif arg.begins_with("-m") or arg.begins_with("-am"):
+			# -m"메시지" 처럼 붙여 쓴 형태 (실제 Git도 받는다).
+			all = all or arg.begins_with("-am")
+			has_message = true
+			paragraphs.append(arg.substr(3 if arg.begins_with("-am") else 2))
 		elif arg.begins_with("-"):
 			return Result.fail(129, "E_UNSUPPORTED_OPTION", Messages.UNKNOWN_OPTION % arg.lstrip("-"))
 		else:
