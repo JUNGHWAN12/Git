@@ -172,6 +172,7 @@ func _create_building(kind: String, floors: int, variant: int) -> Node3D:
 		if scene != null:
 			var model: Node = scene.instantiate()
 			if model is Node3D:
+				_model_count += 1
 				return _fit(model as Node3D, spec["mul"])
 			model.free()
 
