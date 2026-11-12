@@ -11,6 +11,7 @@ const TEST_FILES := [
 	"res://tests/test_git_model.gd",
 	"res://tests/test_git_run.gd",
 	"res://tests/test_git_ignore.gd",
+	"res://tests/test_git_diff.gd",
 	"res://tests/test_vector_runner.gd",
 	"res://tests/test_git_vectors.gd",
 	"res://tests/test_scripts_compile.gd",

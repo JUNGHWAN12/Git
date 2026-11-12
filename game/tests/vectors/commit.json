@@ -1,0 +1,229 @@
+[
+	{
+		"name": "commit: 첫 커밋",
+		"setup": ["git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add ."],
+		"run": "git commit -m \"분수 추가\"",
+		"expect": {
+			"exitCode": 0,
+			"stdout": "[main (root-commit) <h>] 분수 추가\n 1 file changed, 7 insertions(+)\n create mode 100644 광장/분수.txt\n",
+			"log": ["분수 추가"],
+			"statusShort": "",
+			"events": ["Committed"]
+		}
+	},
+	{
+		"name": "commit: 수정 커밋",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/분수.txt 색=빨강", "git add ."
+		],
+		"run": "git commit -m \"분수 빨강\"",
+		"expect": {
+			"exitCode": 0,
+			"stdout": "[main <h>] 분수 빨강\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+			"log": ["분수 빨강", "분수 추가"]
+		}
+	},
+	{
+		"name": "commit: add 뒤에 다시 고치면 add 시점 내용이 커밋된다",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/분수.txt 색=빨강", "git add .", "@write 광장/분수.txt 색=금색"
+		],
+		"run": "git commit -m \"분수 빨강\"",
+		"expect": {
+			"exitCode": 0,
+			"head": {"광장/분수.txt": "종류: 분수\n\n색: 빨강\n\n층수: 1\n\n장식: 꽃\n"},
+			"index": {"광장/분수.txt": "종류: 분수\n\n색: 빨강\n\n층수: 1\n\n장식: 꽃\n"},
+			"worktree": {"광장/분수.txt": "종류: 분수\n\n색: 금색\n\n층수: 1\n\n장식: 꽃\n"},
+			"statusShort": " M 광장/분수.txt\n"
+		}
+	},
+	{
+		"name": "commit: 다시 add하고 커밋하면 최신 내용이 기록된다",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/분수.txt 색=빨강", "git add .", "@write 광장/분수.txt 색=금색", "git commit -m \"분수 빨강\"",
+			"git add ."
+		],
+		"run": "git commit -m \"분수 금색\"",
+		"expect": {
+			"exitCode": 0,
+			"head": {"광장/분수.txt": "종류: 분수\n\n색: 금색\n\n층수: 1\n\n장식: 꽃\n"},
+			"statusShort": "",
+			"log": ["분수 금색", "분수 빨강", "분수 추가"]
+		}
+	},
+	{
+		"name": "commit: 여러 파일 추가·삭제 통계",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@raw .gitignore *.log\\n", "@write 광장/벤치.txt 종류=벤치", "@write 시장/노점.txt 종류=노점",
+			"@delete 광장/분수.txt", "git add ."
+		],
+		"run": "git commit -m \"여러 변경\"",
+		"expect": {
+			"exitCode": 0,
+			"stdout": "[main <h>] 여러 변경\n 4 files changed, 3 insertions(+), 7 deletions(-)\n create mode 100644 .gitignore\n create mode 100644 광장/벤치.txt\n delete mode 100644 광장/분수.txt\n create mode 100644 시장/노점.txt\n"
+		}
+	},
+	{
+		"name": "commit -am 은 추적 중인 파일만 담는다",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/분수.txt 색=빨강", "@write 광장/벤치.txt 종류=벤치"
+		],
+		"run": "git commit -am \"분수 빨강\"",
+		"expect": {
+			"exitCode": 0,
+			"head": {"광장/분수.txt": "종류: 분수\n\n색: 빨강\n\n층수: 1\n\n장식: 꽃\n"},
+			"statusShort": "?? 광장/벤치.txt\n"
+		}
+	},
+	{
+		"name": "commit -a -m 으로 나누어 써도 같다",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/분수.txt 색=빨강", "@write 광장/벤치.txt 종류=벤치"
+		],
+		"run": "git commit -a -m \"분수 빨강\"",
+		"expect": {
+			"exitCode": 0,
+			"head": {"광장/분수.txt": "종류: 분수\n\n색: 빨강\n\n층수: 1\n\n장식: 꽃\n"},
+			"statusShort": "?? 광장/벤치.txt\n"
+		}
+	},
+	{
+		"name": "commit -a 는 삭제도 반영한다",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/벤치.txt 종류=벤치", "git add .", "git commit -m \"벤치 추가\"", "@delete 광장/벤치.txt"
+		],
+		"run": "git commit -am \"벤치 철거\"",
+		"expect": {
+			"exitCode": 0,
+			"stdout": "[main <h>] 벤치 철거\n 1 file changed, 1 deletion(-)\n delete mode 100644 광장/벤치.txt\n"
+		}
+	},
+	{
+		"name": "commit: 커밋할 것이 없다 (깨끗함)",
+		"setup": ["git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\""],
+		"run": "git commit -m x",
+		"expect": {
+			"exitCode": 1,
+			"errorCode": "E_NOTHING_TO_COMMIT",
+			"stdout": "On branch main\nnothing to commit, working tree clean\n",
+			"log": ["분수 추가"],
+			"events": ["CommandError"]
+		}
+	},
+	{
+		"name": "commit: 새 파일만 있고 add하지 않았다",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/벤치.txt 종류=벤치"
+		],
+		"run": "git commit -m x",
+		"expect": {
+			"exitCode": 1,
+			"errorCode": "E_NOTHING_TO_COMMIT",
+			"stdout": "On branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t광장/벤치.txt\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n"
+		}
+	},
+	{
+		"name": "commit: 수정만 하고 add하지 않았다",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/분수.txt 색=빨강"
+		],
+		"run": "git commit -m y",
+		"expect": {
+			"exitCode": 1,
+			"errorCode": "E_NOTHING_TO_COMMIT",
+			"stdout": "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   광장/분수.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n"
+		}
+	},
+	{
+		"name": "commit: 첫 커밋 전에 커밋할 것이 없다",
+		"setup": ["git init"],
+		"run": "git commit -m x",
+		"expect": {
+			"exitCode": 1,
+			"errorCode": "E_NOTHING_TO_COMMIT",
+			"stdout": "On branch main\n\nInitial commit\n\nnothing to commit (create/copy files and use \"git add\" to track)\n"
+		}
+	},
+	{
+		"name": "commit: -m 없이 실행",
+		"setup": ["git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add ."],
+		"run": "git commit",
+		"expect": {
+			"exitCode": 1,
+			"errorCode": "E_NEED_MESSAGE",
+			"stderr": "실제 Git은 여기서 에디터를 열어. 이 섬에선 -m \"메시지\"로 적어줘.\n",
+			"index": {"광장/분수.txt": "종류: 분수\n\n색: 파랑\n\n층수: 1\n\n장식: 꽃\n"},
+			"log": []
+		}
+	},
+	{
+		"name": "commit: 공백뿐인 메시지",
+		"setup": ["git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add ."],
+		"run": "git commit -m \"  \"",
+		"expect": {
+			"exitCode": 1,
+			"errorCode": "E_EMPTY_MESSAGE",
+			"stderr": "Aborting commit due to empty commit message.\n",
+			"log": []
+		}
+	},
+	{
+		"name": "commit: 빈 메시지",
+		"setup": ["git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add ."],
+		"run": "git commit -m \"\"",
+		"expect": {
+			"exitCode": 1,
+			"errorCode": "E_EMPTY_MESSAGE",
+			"stderr": "Aborting commit due to empty commit message.\n",
+			"log": []
+		}
+	},
+	{
+		"name": "commit -a 를 -m 없이 쓰면 index를 되돌린다",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/분수.txt 색=빨강"
+		],
+		"run": "git commit -a",
+		"expect": {
+			"exitCode": 1,
+			"errorCode": "E_NEED_MESSAGE",
+			"index": {"광장/분수.txt": "종류: 분수\n\n색: 파랑\n\n층수: 1\n\n장식: 꽃\n"},
+			"log": ["분수 추가"]
+		}
+	},
+	{
+		"name": "commit: 충돌 표시자가 남아 있어도 막지 않는다",
+		"setup": ["git init", "@raw a.txt <<<<<<< HEAD\\n색: 노랑\\n=======\\n색: 빨강\\n>>>>>>> x\\n", "git add a.txt"],
+		"run": "git commit -m \"표시자\"",
+		"expect": {"exitCode": 0, "log": ["표시자"], "events": ["Committed"]}
+	},
+	{
+		"name": "commit: 끝 개행 없는 파일과 빈 파일",
+		"setup": ["git init", "@raw a.txt 1\\n2", "@raw b.txt", "git add ."],
+		"run": "git commit -m \"raw\"",
+		"expect": {
+			"exitCode": 0,
+			"stdout": "[main (root-commit) <h>] raw\n 2 files changed, 2 insertions(+)\n create mode 100644 a.txt\n create mode 100644 b.txt\n"
+		}
+	},
+	{
+		"name": "commit: 모르는 옵션",
+		"setup": ["git init"],
+		"run": "git commit --bogus",
+		"expect": {
+			"exitCode": 129,
+			"errorCode": "E_UNSUPPORTED_OPTION",
+			"stderrContains": ["error: unknown option `bogus'\n"]
+		}
+	}
+]

@@ -12,6 +12,7 @@ const Result := preload("res://core/git/result.gd")
 ## 구현된 하위 명령 → 스크립트. 각 스크립트는 static func run(world, args) -> Dictionary.
 const COMMANDS := {
 	"add": preload("res://core/git/commands/cmd_add.gd"),
+	"commit": preload("res://core/git/commands/cmd_commit.gd"),
 	"init": preload("res://core/git/commands/cmd_init.gd"),
 	"status": preload("res://core/git/commands/cmd_status.gd"),
 }

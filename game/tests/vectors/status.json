@@ -82,5 +82,65 @@
 			"errorCode": "E_UNSUPPORTED_OPTION",
 			"stderrContains": ["error: unknown option `bogus'\n"]
 		}
+	},
+	{
+		"name": "status: 커밋 뒤에는 깨끗하다",
+		"setup": ["git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\""],
+		"run": "git status",
+		"expect": {"exitCode": 0, "stdout": "On branch main\nnothing to commit, working tree clean\n"}
+	},
+	{
+		"name": "status: 수정한 파일과 새 파일",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/분수.txt 색=빨강", "@write 광장/벤치.txt 종류=벤치", "@write 시장/노점.txt 종류=노점"
+		],
+		"run": "git status",
+		"expect": {
+			"exitCode": 0,
+			"stdout": "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   광장/분수.txt\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t광장/벤치.txt\n\t시장/\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n"
+		}
+	},
+	{
+		"name": "status: 같은 파일이 스테이징과 미스테이징에 모두 나온다",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/분수.txt 색=빨강", "git add .", "@write 광장/분수.txt 색=금색"
+		],
+		"run": "git status",
+		"expect": {
+			"exitCode": 0,
+			"stdout": "On branch main\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tmodified:   광장/분수.txt\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   광장/분수.txt\n\n"
+		}
+	},
+	{
+		"name": "status -s: 스테이징 뒤 다시 수정하면 MM",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/분수.txt 색=빨강", "git add .", "@write 광장/분수.txt 색=금색"
+		],
+		"run": "git status -s",
+		"expect": {"exitCode": 0, "stdout": "MM 광장/분수.txt\n"}
+	},
+	{
+		"name": "status: 스테이징 뒤 파일을 지우면 add/rm 안내가 나온다",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@write 광장/분수.txt 색=빨강", "git add .", "@delete 광장/분수.txt"
+		],
+		"run": "git status",
+		"expect": {
+			"exitCode": 0,
+			"stdout": "On branch main\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tmodified:   광장/분수.txt\n\nChanges not staged for commit:\n  (use \"git add/rm <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tdeleted:    광장/분수.txt\n\n"
+		}
+	},
+	{
+		"name": "status -s: 삭제를 스테이징",
+		"setup": [
+			"git init", "@write 광장/분수.txt 종류=분수 색=파랑 층수=1 장식=꽃", "git add .", "git commit -m \"분수 추가\"",
+			"@delete 광장/분수.txt", "git add ."
+		],
+		"run": "git status -s",
+		"expect": {"exitCode": 0, "stdout": "D  광장/분수.txt\n"}
 	}
 ]

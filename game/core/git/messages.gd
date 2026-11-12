@@ -39,3 +39,11 @@ const STATUS_NO_CHANGES_ADDED := "no changes added to commit (use \"git add\" an
 const STATUS_ONLY_UNTRACKED := "nothing added to commit but untracked files present (use \"git add\" to track)\n"
 const STATUS_NOTHING_UNBORN := "nothing to commit (create/copy files and use \"git add\" to track)\n"
 const STATUS_CLEAN := "nothing to commit, working tree clean\n"
+
+# commit
+const COMMIT_HEADER := "[%s%s %s] %s\n"
+const COMMIT_CREATE_MODE := " create mode 100644 %s\n"
+const COMMIT_DELETE_MODE := " delete mode 100644 %s\n"
+const COMMIT_EMPTY_MESSAGE := "Aborting commit due to empty commit message.\n"
+const OPTION_NEEDS_VALUE := "error: switch `%s' requires a value\n"
+const KO_NEED_MESSAGE := "실제 Git은 여기서 에디터를 열어. 이 섬에선 -m \"메시지\"로 적어줘.\n"
