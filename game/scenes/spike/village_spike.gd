@@ -10,6 +10,13 @@ const M := "res://Cartoon City Massive Pack/Models/"
 var use_pack_models: bool = true
 var model_root: String = M
 
+## F2로 바꾸는 "모델 없이 보기" 상태. 장면을 다시 불러와도 유지된다.
+static var force_fallback := false
+
+var _model_count := 0
+var _fallback_count := 0
+var _overlay: Label
+
 ## 유료 에셋 없이도 종류별 크기와 색을 확인할 수 있는 임시 도형 크기.
 const FALLBACK_SIZES := {
 	"집": Vector3(4, 3.4, 4), "분수": Vector3(4, 1.2, 4),
@@ -64,12 +71,13 @@ const ZONES := {
 
 
 func _ready() -> void:
-	if OS.get_cmdline_user_args().has("--no-pack"):
+	if force_fallback or OS.get_cmdline_user_args().has("--no-pack"):
 		use_pack_models = false
 	_build_environment()
 	for zone_name in ZONES:
 		_build_zone(zone_name, ZONES[zone_name])
 	_build_camera()
+	_build_overlay()
 	var shot := _shot_path()
 	if not shot.is_empty():
 		for i in 12:
@@ -167,6 +175,7 @@ func _create_building(kind: String, floors: int, variant: int) -> Node3D:
 				return _fit(model as Node3D, spec["mul"])
 			model.free()
 
+	_fallback_count += 1
 	var size: Vector3 = FALLBACK_SIZES[kind]
 	if kind == "집":
 		size.y += 2.2 * (clampi(floors, 1, 5) - 1)
@@ -231,3 +240,29 @@ func _tint(node: Node, color: Color) -> void:
 				mi.set_surface_override_material(s, d)
 	for child in node.get_children():
 		_tint(child, color)
+
+
+## 학교 PC 검증용 표시: FPS와 건물을 무엇으로 그렸는지.
+func overlay_text(fps: int) -> String:
+	return "FPS %d   |   모델 %d개 · 대체 도형 %d개   |   F2: 모델/도형 전환" % [fps, _model_count, _fallback_count]
+
+
+func _build_overlay() -> void:
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	_overlay = Label.new()
+	_overlay.position = Vector2(12, 8)
+	_overlay.add_theme_font_size_override("font_size", 20)
+	_overlay.add_theme_color_override("font_color", Color.BLACK)
+	layer.add_child(_overlay)
+
+
+func _process(_delta: float) -> void:
+	if _overlay != null:
+		_overlay.text = overlay_text(int(Engine.get_frames_per_second()))
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F2:
+		force_fallback = not force_fallback
+		get_tree().reload_current_scene()
