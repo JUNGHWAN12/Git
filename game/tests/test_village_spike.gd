@@ -71,3 +71,14 @@ func test_zone_keeps_buildings_and_tints_without_pack() -> void:
 		if material != null:
 			assert_eq(material.albedo_color, VillageSpike.TINTS["파랑"])
 	spike.free()
+
+
+func test_overlay_reports_fps_and_how_buildings_were_drawn() -> void:
+	var spike := VillageSpike.new()
+	spike.set("use_pack_models", false)
+	var building: Node3D = spike.call("_create_building", "집", 1, 0)
+	building.free()
+	var text: String = spike.call("overlay_text", 42)
+	assert_true(text.contains("FPS 42"), text)
+	assert_true(text.contains("모델 0개") and text.contains("대체 도형 1개"), text)
+	spike.free()

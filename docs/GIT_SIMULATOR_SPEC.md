@@ -142,6 +142,8 @@ interface World {                                // 시뮬레이터 전체 상�
 }
 ```
 
+> **GDScript 구현 대응 (`game/core/git/`)**: `Repo.worktree`를 따로 저장하지 않고 `World.fs`(절대 경로 → 내용) 중 저장소 경로 아래 파일을 그 저장소의 작업 디렉터리로 본다(`git init` 전에 만든 파일과 clone 대상 폴더를 다루기 위함). `--global` 설정(`user.name`·`user.email`·`init.defaultBranch`)은 저장소를 넘나들므로 `World.config`에 둔다. 가상 시계는 `1772409600`(2026-03-02 09:00 +0900)에서 시작해 커밋마다 60초씩 늘어난다.
+
 ### 3.1 해시 계산 (결정적)
 ```
 blobHash   = sha1("blob\0" + content)

@@ -8,6 +8,12 @@ const TEST_FILES := [
 	"res://tests/test_building_file.gd",
 	"res://tests/test_net_loopback.gd",
 	"res://tests/test_village_spike.gd",
+	"res://tests/test_git_model.gd",
+	"res://tests/test_git_run.gd",
+	"res://tests/test_git_ignore.gd",
+	"res://tests/test_git_diff.gd",
+	"res://tests/test_vector_runner.gd",
+	"res://tests/test_git_vectors.gd",
 	"res://tests/test_scripts_compile.gd",
 ]
 
@@ -17,7 +23,7 @@ func _init() -> void:
 	var failed := 0
 	for path in TEST_FILES:
 		var script: GDScript = load(path)
-		if script == null:
+		if script == null or not script.can_instantiate():
 			printerr("FAIL %s — 스크립트를 불러오지 못함" % path)
 			failed += 1
 			continue
